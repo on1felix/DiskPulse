@@ -66,19 +66,33 @@ jobs:
 
           $zip = Join-Path (Get-Location) 'dist/DiskPulse-win-x64.zip'
           if (Test-Path $zip) { Remove-Item $zip -Force }
+
+          # includeBaseDirectory = false: файлы лежат в корне архива,
+          # установщик распаковывает их прямо в папку установки.
           [System.IO.Compression.ZipFile]::CreateFromDirectory(
             (Join-Path (Get-Location) 'payload'), $zip,
-            [System.IO.Compression.CompressionLevel]::Optimal, $true)
+            [System.IO.Compression.CompressionLevel]::Optimal, $false)
+
+          # Проверка до публикации: пустой или криво собранный архив
+          # не должен уходить в dist.
+          $read = [System.IO.Compression.ZipFile]::OpenRead($zip)
+          try {
+            $names = $read.Entries | ForEach-Object { $_.FullName.Replace('\', '/') }
+            foreach ($need in @('DiskPulse.exe', 'uninstall.exe', 'DiskPulse.dll')) {
+              if ($names -notcontains $need) { throw "В архиве нет $need — структура сборки сломана" }
+            }
+            Write-Host "в архиве записей: $($read.Entries.Count)"
+          } finally { $read.Dispose() }
 
           $files = Get-ChildItem payload -Recurse -File
           $latest = [ordered]@{
             version       = '2.0.0'
             publishedAt   = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
             file          = 'DiskPulse-win-x64.zip'
-            size          = (Get-Item $zip).Length
+            size          = [long](Get-Item $zip).Length
             sha256        = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-            files         = $files.Count
-            unpackedBytes = ($files | Measure-Object Length -Sum).Sum
+            files         = [int]$files.Count
+            unpackedBytes = [long](($files | Measure-Object Length -Sum).Sum)
           }
           $json = $latest | ConvertTo-Json
           [System.IO.File]::WriteAllText(
