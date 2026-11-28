@@ -1,0 +1,6 @@
+<Project>
+  <!-- Промежуточные файлы сборки — вне OneDrive, чтобы синхронизация не мешала. -->
+  <PropertyGroup>
+    <ArtifactsPath>F:\DiskPulseBuild\artifacts</ArtifactsPath>
+  </PropertyGroup>
+</Project>

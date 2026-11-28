@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Windows Forms нужен только ради значка в трее (NotifyIcon). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- ETW и разбор таблицы хэндлов требуют указателей. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>DiskPulse</AssemblyName>
+    <RootNamespace>DiskPulse</RootNamespace>
+    <Version>2.0.0</Version>
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+
+    <!-- Самодостаточная сборка: .NET и нативные библиотеки WPF кладутся рядом с exe.
+         Установщик Inno Setup упаковывает всю папку и даёт выбрать путь установки. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <!-- WPF не поддерживает обрезку (trimming) — не включаем. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Не подключать автоматически пространства Windows Forms: их типы совпадают по именам с WPF. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
+</Project>

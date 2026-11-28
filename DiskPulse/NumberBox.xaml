@@ -1,0 +1,33 @@
+<UserControl x:Class="DiskPulse.NumberBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root" Width="168" Height="30">
+    <Border Background="{DynamicResource Raised}" BorderBrush="{DynamicResource LineStrong}"
+            BorderThickness="1" SnapsToDevicePixels="True">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="22"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="Field" BorderThickness="0" Background="Transparent"
+                     VerticalContentAlignment="Center" Padding="8,0,2,0"
+                     PreviewTextInput="Field_PreviewTextInput"
+                     LostFocus="Field_LostFocus"
+                     KeyDown="Field_KeyDown"/>
+            <Border Grid.Column="1" BorderBrush="{DynamicResource LineStrong}" BorderThickness="1,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Button x:Name="Up" Grid.Row="0" Click="Up_Click" Focusable="False"
+                            Style="{StaticResource NumberStep}" Content="▲"/>
+                    <Button x:Name="Down" Grid.Row="1" Click="Down_Click" Focusable="False"
+                            Style="{StaticResource NumberStep}" Content="▼"/>
+                    <Border Grid.Row="0" BorderBrush="{DynamicResource LineStrong}"
+                            BorderThickness="0,0,0,1" VerticalAlignment="Bottom" Height="1"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

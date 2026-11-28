@@ -1,0 +1,104 @@
+<UserControl x:Class="DiskPulse.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:DiskPulse">
+    <Grid Margin="32,18,28,14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <c:SectionHeader Grid.Row="0" Title="НАСТРОЙКИ"
+                         Line1="ПОВЕДЕНИЕ И ЖУРНАЛ"
+                         Line2="Интервалы, наблюдение за диском, автозапуск и запись статистики."/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled" Padding="0,0,10,0">
+            <StackPanel MaxWidth="880" HorizontalAlignment="Left">
+
+                <GroupBox Header="ОБНОВЛЕНИЕ">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Частота обновления таблицы процессов" Style="{StaticResource Body}"
+                                       VerticalAlignment="Center"/>
+                            <c:NumberBox x:Name="IntervalBox" Grid.Column="1"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Частота обновления списка файлов и папок" Style="{StaticResource Body}"
+                                       VerticalAlignment="Center"/>
+                            <c:NumberBox x:Name="FilesIntervalBox" Grid.Column="1"/>
+                        </Grid>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="ПОВЕДЕНИЕ">
+                    <StackPanel>
+                        <CheckBox x:Name="TrayCheck" Content="При закрытии окна сворачивать в трей"
+                                  Margin="0,0,0,10"/>
+                        <CheckBox x:Name="MinimizedCheck" Content="При автозапуске стартовать свёрнутым в трей"
+                                  Margin="0,0,0,10"/>
+                        <CheckBox x:Name="AutostartCheck" Content="Запускать при старте Windows (в фоне)"
+                                  Margin="0,0,0,10"/>
+                        <CheckBox x:Name="EconomyCheck" Content="Экономить ресурсы в фоне (замедлять опрос, когда окно скрыто)"
+                                  Margin="0,0,0,10"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Во сколько раз замедлять в фоне" Style="{StaticResource Body}"
+                                       VerticalAlignment="Center"/>
+                            <c:NumberBox x:Name="EconomyBox" Grid.Column="1"/>
+                        </Grid>
+                        <TextBlock Style="{StaticResource Caption}" Margin="0,12,0,0"
+                                   TextWrapping="Wrap"
+                                   Text="Приложение работает как Диспетчер задач: читает системный журнал ETW и счётчики ввода-вывода. Оно не читает память, не внедряется в процессы и не загружает драйверы, поэтому античиты игр на него не реагируют."/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="НАБЛЮДЕНИЕ ЗА ФАЙЛАМИ И ПАПКАМИ">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Наблюдаемый диск (глобально)" Style="{StaticResource Body}"
+                                       VerticalAlignment="Center"/>
+                            <ComboBox x:Name="DriveCombo" Grid.Column="1" Width="168"
+                                      SelectionChanged="DriveCombo_SelectionChanged"/>
+                        </Grid>
+                        <CheckBox x:Name="WatchCheck"
+                                  Content="Отслеживать, в какие файлы и папки идёт запись (включая скрытые)"
+                                  Margin="0,0,0,10"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="ЖУРНАЛ СТАТИСТИКИ">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Автосохранение по таймеру" Style="{StaticResource Body}"
+                                       VerticalAlignment="Center"/>
+                            <c:NumberBox x:Name="AutosaveBox" Grid.Column="1"/>
+                        </Grid>
+                        <TextBlock Style="{StaticResource Caption}"
+                                   Text="По умолчанию журнал сохраняется один раз — при выходе из приложения. «Только при выходе» = 0 минут; больше нуля включает периодическое сохранение."/>
+                    </StackPanel>
+                </GroupBox>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

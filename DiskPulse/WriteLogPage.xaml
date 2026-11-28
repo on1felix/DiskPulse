@@ -1,0 +1,184 @@
+<UserControl x:Class="DiskPulse.WriteLogPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:DiskPulse">
+    <Grid Margin="32,18,28,14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <c:SectionHeader Grid.Row="0" Title="ЗАПИСЬ"
+                         Line1="ПОБАЙТОВЫЙ УЧЁТ"
+                         Line2="Программа → папка → объём: запись и чтение на выбранном диске, включая кэш."/>
+
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,14">
+            <c:StatCard x:Name="CardWrite" Title="ЗАПИСЬ СЕЙЧАС"/>
+            <c:StatCard x:Name="CardRead" Title="ЧТЕНИЕ СЕЙЧАС"/>
+            <c:StatCard x:Name="CardFiles" Title="ФАЙЛОВ В ЖУРНАЛЕ"/>
+            <c:StatCard x:Name="CardTotals" Title="ВСЕГО ЗАПИСАНО"/>
+        </UniformGrid>
+
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="ДИСК" Style="{StaticResource Label}" VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+            <ComboBox x:Name="DriveCombo" Grid.Column="1" Width="96"
+                      SelectionChanged="DriveCombo_SelectionChanged"/>
+            <c:AnimatedNumber x:Name="StatusText" Grid.Column="2" Style="{StaticResource Caption}"
+                              VerticalAlignment="Center" Margin="14,0,0,0"
+                              TextTrimming="CharacterEllipsis"/>
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="ГРУППИРОВКА" Style="{StaticResource Label}" VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+            <ComboBox x:Name="GroupCombo" Grid.Column="1" Width="132"
+                      SelectionChanged="GroupCombo_SelectionChanged">
+                <ComboBoxItem Content="По папкам" IsSelected="True"/>
+                <ComboBoxItem Content="По файлам"/>
+            </ComboBox>
+            <TextBlock Grid.Column="2" Text="ПОИСК" Style="{StaticResource Label}"
+                       VerticalAlignment="Center" Margin="16,0,10,0"/>
+            <TextBox x:Name="SearchBox" Grid.Column="3" Height="30" Padding="8,0" VerticalContentAlignment="Center"
+                     ToolTip="программа, файл или папка…" TextChanged="SearchBox_TextChanged"/>
+            <Button Grid.Column="4" Content="Сохранить в документ" Style="{StaticResource Primary}"
+                    Click="Save_Click" Margin="12,0,8,0"/>
+            <Button Grid.Column="5" Content="Открыть документ" Click="OpenDocument_Click"/>
+        </Grid>
+
+        <DataGrid x:Name="Table" Grid.Row="4" AutoGenerateColumns="False" IsReadOnly="True"
+                  Sorting="Table_Sorting" SelectionChanged="Table_SelectionChanged"
+                  MouseDoubleClick="Table_MouseDoubleClick">
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Показать файлы этой папки" Click="ShowFolderFiles_Click"/>
+                    <MenuItem Header="Открыть путь" Click="OpenSelected_Click"/>
+                    <MenuItem Header="Скопировать путь" Click="CopyPath_Click"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="ПРОГРАММА" Width="172" SortMemberPath="Name">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{Binding Icon}" Width="16" Height="16"
+                                       Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding Name}" Foreground="{Binding RowBrush}"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="ФАЙЛ" Binding="{Binding Second}" Width="*"
+                                    SortMemberPath="Second">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{Binding RowBrush}"/>
+                            <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+                            <Setter Property="FontSize" Value="11.5"/>
+                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="ToolTip" Value="{Binding Path}"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="ПАПКА" Binding="{Binding Folder}" Width="*"
+                                    SortMemberPath="Folder">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{Binding RowBrush}"/>
+                            <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+                            <Setter Property="FontSize" Value="11.5"/>
+                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="ToolTip" Value="{Binding Folder}"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="ЗАПИСАНО" Binding="{Binding WrittenText}" Width="112"
+                                    SortMemberPath="Written"
+                                    HeaderStyle="{StaticResource DgColumnHeaderRight}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{Binding WrittenBrush}"/>
+                            <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="TextAlignment" Value="Right"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="ПРОЧИТАНО" Binding="{Binding ReadText}" Width="112"
+                                    SortMemberPath="Read"
+                                    HeaderStyle="{StaticResource DgColumnHeaderRight}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{Binding RowBrush}"/>
+                            <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="TextAlignment" Value="Right"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="ЗАПИСЬ/С" Binding="{Binding WriteSpeedText}" Width="112"
+                                    SortMemberPath="WriteSpeed"
+                                    HeaderStyle="{StaticResource DgColumnHeaderRight}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{Binding SpeedBrush}"/>
+                            <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="TextAlignment" Value="Right"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="" Binding="{Binding LastSeenText}"
+                                    Width="118" SortMemberPath="LastSeen"
+                                    HeaderStyle="{StaticResource DgColumnHeaderRight}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{Binding RowBrush}"/>
+                            <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+                            <Setter Property="FontSize" Value="11.5"/>
+                            <Setter Property="TextAlignment" Value="Right"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock x:Name="PathText" Grid.Row="5" Style="{StaticResource Caption}"
+                   Margin="0,8,0,0" TextWrapping="Wrap"
+                   Text="Выберите строку — здесь будет полный путь к файлу."/>
+
+        <TextBlock x:Name="HintText" Grid.Row="6" Style="{StaticResource Caption}"
+                   Margin="0,6,0,0" TextWrapping="Wrap"/>
+    </Grid>
+</UserControl>

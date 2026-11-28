@@ -1,0 +1,28 @@
+<UserControl x:Class="DiskPulse.StatCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:DiskPulse"
+             x:Name="Root">
+    <Border Style="{StaticResource Card}" Margin="0,0,8,0">
+        <StackPanel>
+            <TextBlock x:Name="TitleText" Style="{StaticResource Label}" Text="ПОКАЗАНИЕ"/>
+            <Grid Margin="0,6,0,0">
+                <TextBlock x:Name="ValueText" Style="{StaticResource Reading}" Text="—"/>
+                <c:AnimatedNumber x:Name="NumberText" Style="{StaticResource Reading}"
+                                  AnimateOnFirstValue="True" Visibility="Collapsed"/>
+            </Grid>
+            <Grid Margin="0,3,0,0">
+                <TextBlock x:Name="SubText" FontFamily="{StaticResource SmallFont}" FontSize="12"
+                           Foreground="{DynamicResource Ink2}" Text=""
+                           Visibility="Collapsed" TextTrimming="CharacterEllipsis"/>
+                <StackPanel x:Name="SubLine" Orientation="Horizontal" Visibility="Collapsed">
+                    <TextBlock x:Name="SubPrefixText" FontFamily="{StaticResource SmallFont}"
+                               FontSize="12" Foreground="{DynamicResource Ink2}" Text=""/>
+                    <c:AnimatedNumber x:Name="SubNumberText" FontFamily="{StaticResource SmallFont}"
+                                      FontSize="12" Foreground="{DynamicResource Ink2}"
+                                      AnimateOnFirstValue="True"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>
