@@ -1,9 +1,9 @@
 {
   "version": "2.0.0",
-  "publishedAt": "2026-11-28T09:36:56Z",
+  "publishedAt": "2026-11-28T09:55:14Z",
   "file": "DiskPulse-win-x64.zip",
-  "size": 70568120,
-  "sha256": "4f0d7de10c7b532bdb68059eed8582b03b7aed137b1ab18c7840041a5e06136b",
+  "size": 70563807,
+  "sha256": "53d34f2cccef078dc75363eb67d1e5bba3f4402dc23ab85830bd192ce3b9411e",
   "files": 269,
-  "unpackedBytes": 165415849.0
+  "unpackedBytes": 165415849
 }
